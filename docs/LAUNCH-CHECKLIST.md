@@ -16,11 +16,13 @@
 - [ ] Turnstile widget: site key in `config.js`, secret as Pages secret `TURNSTILE_SECRET`
 - [ ] Email Routing: `ventas@`, `privacidad@` -> owner inbox; SPF, DKIM, DMARC
 - [ ] WAF rate-limit rule on `/api/lead`
-- [ ] API token limited to Pages edit + D1 edit; add as GitHub secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+- [ ] Create the Pages project as **Direct Upload** (NOT Git integration, which would deploy without the launch gate)
+- [ ] Two scoped API tokens: `CF_DEPLOY_TOKEN` (Pages edit + D1 edit) as secret of GitHub environment `production`; `CF_RETENTION_TOKEN` (D1 edit only) as secret of environment `retention`; `CF_ACCOUNT_ID` in both
 
 ## GitHub
 - [ ] Branch protection on `main` (PR + CI required), 2FA, secret scanning, Dependabot on
-- [ ] Environment `production` with required reviewer
+- [ ] Environment `production`: deployment branches = `main` only, required reviewer
+- [ ] Retention is a legal duty (12 months): set `DEPLOYED=true` the same day you deploy; GitHub pauses schedules after 60 days without repo activity, so also run the workflow manually each quarter and check the oldest `created_at` (`SELECT MIN(created_at) FROM leads`)
 - [ ] Variable `DEPLOYED=true` after launch to enable the retention job
 
 ## Go live

@@ -27,7 +27,7 @@ Tags: **[repo]** implemented in this repo · **[CF]** manual in the Cloudflare d
 ## 2. Controls checklist
 
 ### Application ([repo])
-- [x] [repo] CSP in `public/_headers`: `default-src 'none'`, `script-src 'self' https://challenges.cloudflare.com`, `style-src 'self'`, `frame-src https://challenges.cloudflare.com`, `connect-src 'self'`, `form-action 'self'`, `base-uri 'none'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`. **No `unsafe-inline` or `unsafe-eval`.** The only third-party origin is Turnstile.
+- [x] [repo] CSP in `public/_headers`: `default-src 'none'`, `script-src 'self' https://challenges.cloudflare.com`, `style-src 'self'`, `frame-src https://challenges.cloudflare.com`, `connect-src 'self' https://challenges.cloudflare.com`, `form-action 'self'`, `base-uri 'none'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`. **No `unsafe-inline` or `unsafe-eval`.** The only third-party origin is Turnstile.
 - [x] [repo] HSTS `max-age=31536000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, mic, geo, payment, usb off), COOP and CORP `same-origin`.
 - [ ] [repo] Before submitting to hstspreload.org, confirm every subdomain of noba.mx (mail routing included) is HTTPS-only. Preload is hard to undo.
 - [x] [repo] Turnstile verified server-side before any write. The IP is not sent to siteverify.
@@ -49,7 +49,7 @@ Tags: **[repo]** implemented in this repo · **[CF]** manual in the Cloudflare d
 - [ ] [CF] Production env vars: `TURNSTILE_SECRET` as an **encrypted secret**; `ALLOWED_ORIGIN=https://noba.mx`; D1 binding `DB`.
 - [ ] [CF] Turnstile widget: hostnames limited to `noba.mx` (and `www.noba.mx` if used). Managed mode. No pre-clearance cookie.
 - [ ] [CF] **API tokens for CI**, one per job, account-scoped, with an expiry date (≤ 12 months) and client IP filtering left off (GitHub runners use changing IPs):
-  - `CF_DEPLOY_TOKEN`: Account → *Cloudflare Pages: Edit* only.
+  - `CF_DEPLOY_TOKEN`: Account → *Cloudflare Pages: Edit* and *D1: Edit* (the deploy job applies D1 migrations). Held only by the `production` environment, restricted to branch `main`.
   - `CF_RETENTION_TOKEN`: Account → *D1: Edit* only.
   - Never use the Global API Key.
 - [ ] [CF] **WAF rate-limiting rule** (Free plan: 1 rule, IP-based, 10 s period, path matching only):

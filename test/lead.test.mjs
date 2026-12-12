@@ -5,7 +5,7 @@ import { onRequestPost, onRequest } from '../functions/api/lead.js';
 const payload = () => ({
   tipo: 'empresa', recibo: 30000, nombre: 'Secreto Nombre', whatsapp: '+52 55 1234 5678',
   paneles: 20, kwp: 11, inv_min: 200000, inv_max: 260000,
-  consent: true, aviso_version: '2026-01-15', turnstile_token: 'tok', website: '',
+  consent: true, aviso_version: '2026-12-12', turnstile_token: 'tok', website: '',
 });
 
 function fakeDB({ fail = false } = {}) {
@@ -53,7 +53,7 @@ test('happy path stores normalized row', async () => {
   assert.ok(Number.isInteger(args[1]) && Math.abs(args[1] - Date.now() / 1000) < 10);
   assert.ok(args.includes('5512345678'));
   assert.ok(args.includes('Secreto Nombre'));
-  assert.ok(args.includes('2026-01-15'));
+  assert.ok(args.includes('2026-12-12'));
   assert.ok(!args.includes('tok'));
   assert.equal(args.filter((a) => a === args[1]).length >= 2, true); // consent_at
   const f = fetchCalls[0];

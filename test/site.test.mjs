@@ -44,3 +44,25 @@ test("_headers sets a strict CSP and core security headers", () => {
 test("/api/* responses are never cached", () => {
   assert.match(headers, /\/api\/\*[\s\S]*?Cache-Control:\s*no-store/);
 });
+
+test("mutable assets are not cached as immutable (no content hash in names)", () => {
+  assert.equal(/\/assets\/\*\s*\n\s*Cache-Control:[^\n]*immutable/.test(headers), false);
+  assert.match(headers, /\/assets\/fonts\/\*[\s\S]*?immutable/);
+});
+
+test("client limits match the server validator", () => {
+  const app = readFileSync("public/assets/app.js", "utf8");
+  assert.match(app, /10_?000_?000/);
+  assert.match(app, /startsWith\("52"\)/);
+  assert.match(html, /id="nombre"[^>]*maxlength="80"/);
+});
+
+test("deploy workflow only runs from main and uses env-scoped secrets", () => {
+  const wf = readFileSync(".github/workflows/deploy.yml", "utf8");
+  assert.match(wf, /if:\s*github\.ref == 'refs\/heads\/main'/);
+  assert.match(wf, /secrets\.CF_DEPLOY_TOKEN/);
+  assert.equal(/secrets\.CLOUDFLARE_API_TOKEN/.test(wf), false);
+  const ret = readFileSync(".github/workflows/retention.yml", "utf8");
+  assert.match(ret, /environment:\s*retention/);
+  assert.match(ret, /secrets\.CF_RETENTION_TOKEN/);
+});

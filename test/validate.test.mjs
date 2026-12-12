@@ -5,7 +5,7 @@ import { validateLead, normalizeWhatsapp } from '../functions/_lib/validate.js';
 const base = () => ({
   tipo: 'casa', recibo: 2500, nombre: '  Ana Pérez ', whatsapp: '55 1234-5678',
   paneles: 8, kwp: 4.4, inv_min: 80000, inv_max: 100000,
-  consent: true, aviso_version: '2026-01-15', turnstile_token: 'tok', website: '',
+  consent: true, aviso_version: '2026-12-12', turnstile_token: 'tok', website: '',
 });
 
 test('valid input is normalized', () => {
@@ -51,6 +51,7 @@ const bad = [
   ['kwp negative', { kwp: -1 }],
   ['inv_min string', { inv_min: 'x' }],
   ['inv_max < inv_min', { inv_min: 200000, inv_max: 100 }],
+  ['aviso is an old/other version', { aviso_version: '2026-01-15' }],
   ['aviso bad format', { aviso_version: '15/01/2026' }],
   ['aviso missing', { aviso_version: undefined }],
   ['token missing', { turnstile_token: '' }],
@@ -71,4 +72,10 @@ test('consent must be exactly true', () => {
 
 test('non-object bodies invalid', () => {
   for (const b of [null, [], 'x', 5]) assert.deepEqual(validateLead(b), { ok: false, error: 'invalid' });
+});
+
+test('nombre: bidi and zero-width characters are stripped', () => {
+  const r = validateLead({ ...base(), nombre: 'Ana\u202E\u200B Pérez' });
+  assert.equal(r.ok, true);
+  assert.equal(r.value.nombre, 'Ana Pérez');
 });

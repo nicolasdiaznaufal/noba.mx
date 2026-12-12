@@ -1,9 +1,10 @@
 // Pure validation/normalization for POST /api/lead. No I/O.
 
 const TIPOS = new Set(['casa', 'empresa']);
-const AVISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+// Version of the published privacy notice (public/privacidad). Bump both together.
+export const CURRENT_AVISO_VERSION = '2026-12-12';
 // eslint-disable-next-line no-control-regex
-const CONTROL_RE = /[\u0000-\u001f\u007f-\u009f]/g;
+const CONTROL_RE = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 const INVALID = Object.freeze({ ok: false, error: 'invalid' });
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -36,7 +37,7 @@ export function validateLead(b) {
   if (!isNum(b.inv_min) || b.inv_min < 0 || b.inv_min > 1e10) return INVALID;
   if (!isNum(b.inv_max) || b.inv_max < b.inv_min || b.inv_max > 1e10) return INVALID;
 
-  if (typeof b.aviso_version !== 'string' || !AVISO_RE.test(b.aviso_version)) return INVALID;
+  if (b.aviso_version !== CURRENT_AVISO_VERSION) return INVALID;
   if (typeof b.turnstile_token !== 'string' || b.turnstile_token.length < 1 || b.turnstile_token.length > 2048) return INVALID;
 
   return {

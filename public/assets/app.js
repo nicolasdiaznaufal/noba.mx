@@ -54,8 +54,9 @@ $("calcForm").addEventListener("submit", e => {
   const tipo = document.querySelector('input[name="tipo"]:checked').value;
   if (!$("consent").checked){ $("err").textContent="Para calcular necesitamos que aceptes el aviso de privacidad."; return; }
   if (!tsToken){ $("err").textContent="Completa la verificación anti-spam para continuar."; return; }
-  if (!(recibo >= 500) || !nombre || wa.length < 10){
-    $("err").textContent="Revisa tu recibo (mínimo $500), tu nombre y un WhatsApp de 10 dígitos."; ["recibo","nombre","wa"].forEach(i=>$(i).classList.toggle("bad",i==="recibo"?!(recibo>=500):i==="nombre"?!nombre:wa.length<10)); return;
+  const waOk = wa.length === 10 || (wa.length === 12 && wa.startsWith("52"));
+  if (!(recibo >= 500 && recibo <= 10_000_000) || !nombre || !waOk){
+    $("err").textContent="Revisa tu recibo (entre $500 y $10,000,000), tu nombre y un WhatsApp de 10 dígitos."; ["recibo","nombre","wa"].forEach(i=>$(i).classList.toggle("bad",i==="recibo"?!(recibo>=500&&recibo<=10_000_000):i==="nombre"?!nombre:!waOk)); return;
   }
   $("err").textContent=""; ["recibo","nombre","wa"].forEach(i=>$(i).classList.remove("bad"));
   const r = estimate(recibo, tipo);
