@@ -216,7 +216,10 @@ footer .logo{margin-bottom:14px}
 .anim #intro .rail{display:flex;flex-direction:column;gap:14px;position:absolute;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%)}
 .anim #intro .rail i{display:block;width:1.5px;height:26px;background:rgba(245,237,220,.28);transition:background .4s,height .4s var(--ease)}
 .anim #intro .rail i.on{background:var(--sun);height:40px}
-.anim #intro .i-go{opacity:0}
+.anim #intro .i-go{opacity:0;pointer-events:none;font-family:inherit}
+.anim #intro .i-go.rdy{pointer-events:auto}
+.anim.gate main,.anim.gate footer,.anim.gate .wa-float{display:none}
+#wash{position:fixed;inset:0;z-index:50;background:var(--sun);pointer-events:none}
 @media(max-width:800px){
   #intro .flower{right:50%;margin-right:calc(min(46svh,86vw)/-2);top:36%;height:min(46svh,86vw);margin-top:calc(min(46svh,86vw)/-2)}
   .anim #intro .ch{top:auto;bottom:11svh;transform:none;width:auto;right:24px;font-size:clamp(1.9rem,8vw,2.8rem)}

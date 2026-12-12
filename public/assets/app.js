@@ -169,7 +169,7 @@ function scrollFx(){
   ScrollTrigger.refresh();
 }
 
-/* ===== INTRO: el logo aparece al desplazar ===== */
+/* ===== INTRO: el logo aparece al desplazar; se entra al sitio con "Descubrir más" ===== */
 (function(){
   const root = document.documentElement, header = document.querySelector("header"), intro = $("intro");
   const hasGsap = !!(window.gsap && window.ScrollTrigger), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -181,8 +181,14 @@ function scrollFx(){
   }
   root.classList.add("anim");
   gsap.registerPlugin(ScrollTrigger);
-  parallaxImages();
-  scrollFx();
+  const live = () => { parallaxImages(); scrollFx(); ScrollTrigger.refresh(); addEventListener("scroll", () => setHeader(false), { passive: true }); };
+  // con un enlace directo (#como, #privacidad…) se omite la intro
+  if (location.hash && document.querySelector(location.hash)){
+    intro.style.display = "none"; setHeader(false); live();
+    document.querySelector(location.hash).scrollIntoView();
+    return;
+  }
+  root.classList.add("gate");   // mientras no se pulse "Descubrir más" solo existe la intro
 
   const flower = $("flower"), sky = $("sky"), wm = $("lkwm"), go = $("introGo"), cue = $("cue"), lkf = $("lkflower");
   const chs = gsap.utils.toArray("#intro [data-ch]"), ticks = [...document.querySelectorAll("#rail i")];
@@ -213,7 +219,8 @@ function scrollFx(){
     trigger: intro.querySelector(".stage"), start: "top top", end: () => "+=" + Math.round(innerHeight * 5.2), pin: true, pinSpacing: true, anticipatePin: 1, scrub: .7, invalidateOnRefresh: true,
     onUpdate: self => {
       const p = self.progress;
-      setHeader(p < 1 && intro.getBoundingClientRect().bottom > 76);
+      setHeader(true);
+      go.classList.toggle("rdy", p > .9);
       const i = p < .19 ? 0 : p < .40 ? 1 : p < .61 ? 2 : p < .80 ? 3 : 4;
       ticks.forEach((t, k) => t.classList.toggle("on", k === i));
     } } });
@@ -237,6 +244,41 @@ function scrollFx(){
     .to(wm.firstElementChild, { clipPath: "inset(0 0% 0 0)", xPercent: 0, duration: .11, ease: "power3.out" }, .85)
     .to(go, { opacity: 1, duration: .05, ease: "power2.out" }, .94);
   gsap.set(go, { y: 0 });
+
+  // "Descubrir más": la luz del sol inunda la pantalla y el sitio aparece
+  let entered = false;
+  function enter(target){
+    if (entered) return; entered = true;
+    go.disabled = true;
+    const r = go.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const R = Math.ceil(Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)));
+    const wash = document.createElement("div"); wash.id = "wash"; wash.setAttribute("aria-hidden", "true"); document.body.appendChild(wash);
+    const swap = () => {
+      tl.scrollTrigger.kill(true); tl.kill();
+      intro.style.display = "none"; root.classList.remove("gate");
+      setHeader(false); scrollTo(0, 0);
+      live();
+      const t = target && document.querySelector(target);
+      if (t) scrollTo(0, Math.max(0, t.getBoundingClientRect().top + scrollY - 72));
+      const els = gsap.utils.toArray("header .wrap, .hero h1, .hero p.sub, .hero .cta, .hero .facts, .hero .calc");
+      if (!reduce) gsap.set(els, { opacity: 0, y: 34 });
+      wash.remove();   // hero y wash son del mismo ámbar: el cambio no se nota
+      if (!reduce) gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .09, ease: "expo.out", clearProps: "opacity,transform" });
+      if (!t) (document.querySelector(".hero h1") || document.body).focus?.({ preventScroll: true });
+    };
+    if (reduce) return swap();
+    gsap.timeline({ onComplete: swap })
+      .to(".stage > :not(.sky)", { opacity: 0, duration: .5, ease: "power2.in" }, 0)
+      .to(sky, { scale: 1.5, opacity: 1, duration: 1.2, ease: "power2.in" }, 0)
+      .fromTo(wash, { clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(${R}px at ${cx}px ${cy}px)`, duration: 1.15, ease: "power3.inOut" }, .3);
+  }
+  go.addEventListener("click", () => enter());
+  go.addEventListener("focus", () => { if (!go.classList.contains("rdy")) scrollTo(0, tl.scrollTrigger.end); });
+  header.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || !root.classList.contains("gate")) return;
+    e.preventDefault(); const id = a.getAttribute("href");
+    if (id !== "#top") enter(id === "#cotizador" ? null : id);
+  });
   addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
