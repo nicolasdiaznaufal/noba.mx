@@ -52,7 +52,7 @@
     </div>
 
     <form class="calc" id="calcForm" novalidate>
-      <h3>Cotizador solar</h3>
+      <h2>Cotizador solar</h2>
       <small>Resultado estimado al instante</small>
       <div class="seg">
         <label><input type="radio" name="tipo" value="casa" checked><span>Casa</span></label>
@@ -74,7 +74,7 @@
         <input id="consent" type="checkbox" required>
         <span>Usaremos tu nombre, WhatsApp y recibo para darte esta cotización y contactarte, y los guardaremos 12 meses. Responsable: Microsistemas. Más en el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a>. Acepto el tratamiento de mis datos. <span class="ph">[[PLACEHOLDER: texto final del aviso simplificado, revisión legal]]</span></span>
       </label>
-      <div id="ts" class="ts" aria-label="Verificación anti-spam"></div>
+      <div id="ts" class="ts" role="group" aria-label="Verificación anti-spam"></div>
       <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">Calcular mi ahorro</button>

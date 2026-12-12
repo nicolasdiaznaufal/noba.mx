@@ -47,7 +47,7 @@ nav .btn{padding:13px 22px;font-size:14px}
 
 .calc{background:var(--paper);padding:clamp(24px,3vw,40px);border-radius:4px;box-shadow:0 1px 0 rgba(12,11,9,.1),0 30px 60px -20px rgba(60,35,0,.45);position:relative}
 .calc::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,var(--paper) 7px,transparent 7.5px) 0 0/16px 10px repeat-x}
-.calc h3{font-size:1.9rem}
+.calc h2{font-size:1.9rem;line-height:1.2}
 .calc small{display:block;color:#5b564b;font-size:14px;margin-top:2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 8px;border:1.5px solid var(--ink);border-radius:2px}
 .seg label{text-align:center;padding:12px;cursor:pointer;font-size:15px;font-weight:500;transition:background .2s,color .2s}
