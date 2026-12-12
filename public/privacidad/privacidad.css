@@ -1,0 +1,48 @@
+/* Aviso de privacidad: standalone, no external fonts, CSP-safe. */
+:root {
+  --cream: #f6f1e6;
+  --ink: #1f2a22;
+  --muted: #5b6358;
+  --forest: #2f4a35;
+  --gold: #c99a2e;
+  --line: #e2d9c4;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main, .top, .bottom { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.top { padding-top: 1.25rem; }
+.back { font-size: .95rem; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; color: var(--forest); }
+h1 { font-size: 2rem; margin: 1.25rem 0 .25rem; }
+h2 { font-size: 1.35rem; margin: 2.25rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.25rem 0 .25rem; }
+p, li { max-width: 65ch; }
+ul, ol { padding-left: 1.4rem; }
+li + li { margin-top: .25rem; }
+a { color: var(--forest); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--gold); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+.meta { color: var(--muted); font-size: .9rem; margin-top: 0; }
+.lead { font-size: 1.125rem; background: #fffaf0; border-left: 4px solid var(--gold); padding: .9rem 1rem; border-radius: 4px; }
+.toc { margin: 1.5rem 0; font-size: .95rem; }
+.toc ol { columns: 1; }
+section { scroll-margin-top: 1rem; }
+.ph { background: #ffe58a; color: #5a3d00; padding: 0 .2em; border-radius: 3px; }
+.foot { margin-top: 2.5rem; }
+.bottom { margin-top: 2rem; padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+@media (min-width: 40rem) {
+  body { font-size: 1.125rem; }
+  h1 { font-size: 2.5rem; }
+  .toc ol { columns: 2; column-gap: 2rem; }
+}
+@media print {
+  body { background: #fff; }
+  .toc, .back { display: none; }
+  .ph { background: none; border: 1px dashed #999; }
+}
