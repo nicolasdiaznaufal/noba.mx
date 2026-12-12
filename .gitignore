@@ -12,3 +12,7 @@ node_modules/
 .impeccable/
 .superpowers/
 brand-source/
+
+# internal planning docs (strategy, customer figures): never public
+PRODUCT.md
+PROPUESTA.md
