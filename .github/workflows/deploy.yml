@@ -12,7 +12,7 @@ jobs:
     # (Settings > Environments). Holds CF_DEPLOY_TOKEN and CF_ACCOUNT_ID.
     environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
