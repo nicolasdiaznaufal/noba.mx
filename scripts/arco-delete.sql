@@ -1,0 +1,16 @@
+-- ARCO requests (Acceso, Rectificacion, Cancelacion, Oposicion) for a given person.
+-- Template: replace <WHATSAPP_10_DIGITS> with the normalized 10-digit number
+-- (no +52, no spaces), and verify the requester's identity first.
+-- Run with:
+--   npx wrangler d1 execute noba-leads --remote --command "<statement>"
+--
+-- 1) ACCESS: export all rows held for that number.
+-- SELECT id, created_at, nombre, whatsapp, tipo, recibo_mxn, paneles, kwp,
+--        inv_min, inv_max, consent_at, aviso_version
+--   FROM leads WHERE whatsapp = '<WHATSAPP_10_DIGITS>';
+--
+-- 2) CANCELLATION: delete all rows for that number.
+-- DELETE FROM leads WHERE whatsapp = '<WHATSAPP_10_DIGITS>';
+--
+-- 3) Confirm (should return 0):
+-- SELECT COUNT(*) FROM leads WHERE whatsapp = '<WHATSAPP_10_DIGITS>';

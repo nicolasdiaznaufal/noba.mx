@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Noba MX landing page: Cloudflare Pages + Functions + D1",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "gate": "node scripts/launch-gate.mjs",
-    "check": "node scripts/check-site.mjs",
+    "check": "node --test && node scripts/launch-gate.mjs --report",
     "dev": "npx wrangler pages dev public --d1 DB=noba-leads",
     "db:migrate:local": "npx wrangler d1 migrations apply noba-leads --local",
     "db:migrate:remote": "npx wrangler d1 migrations apply noba-leads --remote"

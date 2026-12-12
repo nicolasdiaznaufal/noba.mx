@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Cambiar a Allow: / y añadir Sitemap al lanzar (ver docs/LAUNCH-CHECKLIST.md)

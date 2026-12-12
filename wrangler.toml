@@ -1,0 +1,13 @@
+name = "noba-mx"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+# Secrets (TURNSTILE_SECRET) are set with `wrangler pages secret put`, never here.
+# Optional var ALLOWED_ORIGIN (e.g. "https://noba.mx") can be set in the dashboard.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "noba-leads"
+# Replace with the id printed by `wrangler d1 create noba-leads` before deploying.
+database_id = "REPLACE_WITH_D1_ID_BEFORE_DEPLOY"
+migrations_dir = "migrations"
