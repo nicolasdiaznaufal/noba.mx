@@ -45,6 +45,12 @@ npm run db:migrate:local
 npm run dev              # wrangler Pages dev server (Cloudflare dummy Turnstile keys)
 ```
 
+### Preview the page
+`npm run dev` and open <http://127.0.0.1:8788>. It serves `public/` with the real security headers. The Turnstile box shows an error until a real site key is set in `public/assets/config.js`; that is expected.
+
+## Contributing
+`main` is protected: open a pull request, CI (`test`) must pass, then squash-merge. Direct pushes are blocked, including for admins.
+
 ## Security and privacy
 
 - Strict CSP (no `unsafe-inline`), HSTS, COOP/CORP, `nosniff`, locked Permissions-Policy.
