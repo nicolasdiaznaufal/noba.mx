@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noba | Paneles solares en CDMX: cotiza con tu recibo de luz</title>
+<meta name="description" content="Cotiza paneles solares para tu casa o empresa en minutos. Sube el monto de tu recibo de CFE y recibe un rango de inversión, ahorro y mensualidad estimados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0b09;--ink2:#17140f;--sun:#e6a21e;--sun-deep:#8a5500;--paper:#f5eddc;--paper2:#ebe1ca;--line:rgba(12,11,9,.18);--line-l:rgba(245,237,220,.2);
+  --serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip;text-wrap:pretty}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--sun)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-dark :focus-visible,.dark :focus-visible,footer :focus-visible{outline-color:var(--sun)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+h1,h2,h3{font-family:var(--serif);font-weight:350;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7.4vw,6.2rem);line-height:.98;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;font-weight:300}
+h2{font-size:clamp(2.1rem,4.6vw,3.8rem);line-height:1.04}
+h3{font-size:1.45rem;line-height:1.2}
+section{padding:clamp(80px,11vw,152px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);padding:18px 28px;border-radius:2px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s,transform .25s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.dark .btn,.final .btn{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.dark .btn:hover{background:transparent;color:var(--sun)}
+.ph{display:inline;font-size:13px;color:var(--sun-deep);border-bottom:1px dashed currentColor;white-space:nowrap}
+.dark .ph{color:var(--sun)}
+.disc{font-size:13px;color:#5b564b;margin:14px 0}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,box-shadow .3s}
+header.scrolled{background:var(--paper);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+nav{display:flex;align-items:center;gap:32px}
+nav a:not(.btn){text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--ease)}
+nav a:not(.btn):hover{background-size:100% 1.5px}
+nav .btn{padding:13px 22px;font-size:14px}
+@media(max-width:820px){nav .hide-m{display:none}}
+
+/* hero */
+.hero{background:var(--sun);padding:clamp(120px,14vw,168px) 0 clamp(72px,9vw,120px)}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,96px);align-items:end}
+@media(max-width:960px){.hero .grid{grid-template-columns:1fr}}
+.hero p.sub{font:300 clamp(1.25rem,2vw,1.6rem)/1.35 var(--serif);margin:32px 0 40px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:56px;padding-top:20px;border-top:1.5px solid var(--ink);list-style:none;font-size:15px}
+.facts li{padding-right:20px;margin-right:20px;border-right:1px solid var(--line)}
+.facts li:last-child{border:0;margin:0;padding:0}
+.facts b{font-weight:700}
+
+.calc{background:var(--paper);padding:clamp(24px,3vw,40px);border-radius:4px;box-shadow:0 1px 0 rgba(12,11,9,.1),0 30px 60px -20px rgba(60,35,0,.45);position:relative}
+.calc::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,var(--paper) 7px,transparent 7.5px) 0 0/16px 10px repeat-x}
+.calc h3{font-size:1.9rem}
+.calc small{display:block;color:#5b564b;font-size:14px;margin-top:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 8px;border:1.5px solid var(--ink);border-radius:2px}
+.seg label{text-align:center;padding:12px;cursor:pointer;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.seg label+label{border-left:1.5px solid var(--ink)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--paper)}
+.seg label:has(input:focus-visible){outline:3px solid var(--sun-deep);outline-offset:2px}
+.field{margin-top:18px}
+.field label{display:block;font-size:13px;font-weight:600;color:#3d382e}
+.field input{width:100%;padding:10px 0 9px;background:transparent;border:0;border-bottom:1.5px solid var(--ink);font:400 20px var(--sans);color:var(--ink);border-radius:0;transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:#8b8473}
+.field input:focus{outline:none;box-shadow:0 2px 0 0 var(--sun-deep);border-color:var(--sun-deep)}
+.field input.bad{border-color:#b3261e}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin:10px 0 6px}
+.calc .btn{width:100%;justify-content:center}
+.result{display:none;margin-top:28px}
+.result.on{display:block;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.res{border-top:1.5px solid var(--ink)}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.res dt{font-size:14px;color:#3d382e}
+.res dd{font:400 1.25rem var(--serif);font-variant-numeric:tabular-nums;text-align:right}
+.res .big dd{font-size:1.55rem;color:var(--sun-deep);font-weight:500}
+.res .big{padding:14px 0}
+.ok-msg{font-weight:600;margin-top:12px;display:none}
+.calc .wa{margin-top:16px}
+
+/* como */
+.como .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px)}
+@media(max-width:860px){.como .grid{grid-template-columns:1fr}}
+.como .head{position:sticky;top:120px;align-self:start}
+@media(max-width:860px){.como .head{position:static}}
+.como p.lead{font:300 1.35rem/1.4 var(--serif);margin-top:20px;max-width:24em}
+.steps{list-style:none;border-top:1.5px solid var(--ink)}
+.step{display:grid;grid-template-columns:88px 1fr;gap:8px 24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.step .n{font:300 3.4rem/1 var(--serif);color:var(--sun-deep)}
+.step p{color:#3d382e;margin-top:6px;max-width:34em}
+
+/* parallax banda */
+[data-parallax-image]{position:relative;overflow:hidden}
+[data-parallax-image]>img,[data-parallax-image]>picture{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:center bottom;will-change:transform}
+[data-parallax-image]>img img,[data-parallax-image]>picture img{width:100%;height:100%;max-width:none;object-fit:cover}
+.pband{padding:0;position:relative;background:var(--ink)}
+.pband [data-parallax-image]{height:clamp(440px,56vw,680px)}
+.pband .over{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(12,11,9,0) 35%,rgba(12,11,9,.85));color:var(--paper)}
+.pband .over .wrap{width:100%;padding-bottom:clamp(32px,5vw,64px)}
+.pband h2{max-width:14em}
+.pband h2 em{color:var(--sun)}
+
+/* dark sections */
+.dark{background:var(--ink);color:var(--paper)}
+.dark h2 em{color:var(--sun)}
+.split{display:grid;grid-template-columns:1fr 1fr;margin-top:64px;border-top:1px solid var(--line-l)}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.split>div{padding:44px clamp(0px,3vw,48px) 8px 0}
+.split>div+div{padding-left:clamp(0px,3vw,48px);border-left:1px solid var(--line-l)}
+@media(max-width:800px){.split>div+div{border-left:0;border-top:1px solid var(--line-l);padding-left:0;margin-top:40px}}
+.split h3{font-size:2rem;color:var(--sun)}
+.split ul{list-style:none;margin:24px 0 36px}
+.split li{padding:14px 0;border-top:1px solid var(--line-l);color:rgba(245,237,220,.86)}
+.split li:last-child{border-bottom:1px solid var(--line-l)}
+.dark .disc{color:rgba(245,237,220,.6)}
+
+/* financiamiento */
+.fin-h{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,7vw,120px);align-items:end}
+@media(max-width:860px){.fin-h{grid-template-columns:1fr}}
+.fin-h p{font:300 1.3rem/1.4 var(--serif);max-width:26em}
+.fin{margin-top:64px;border-top:1.5px solid var(--ink)}
+.fin div{display:grid;grid-template-columns:5fr 7fr;gap:12px clamp(24px,7vw,120px);padding:32px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.fin div{grid-template-columns:1fr}}
+.fin p{color:#3d382e;max-width:36em}
+
+/* casos */
+.casos{background:var(--paper2)}
+.casos .lead{font:300 1.3rem/1.4 var(--serif);margin-top:16px;max-width:30em}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:64px}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
+.case [data-parallax-image]{aspect-ratio:4/5}
+.case h3{font-size:1.25rem;margin:20px 0 10px;font-weight:400}
+.ba{display:flex;align-items:baseline;gap:14px;border-top:1.5px solid var(--ink);padding-top:12px;font:400 2rem var(--serif);font-variant-numeric:tabular-nums}
+.ba s{color:#6a6454;text-decoration-thickness:1.5px;font-size:1.4rem}
+.ba b{font-weight:500;color:var(--sun-deep)}
+.ba span{margin-left:auto;font:500 12px var(--sans);color:#5b564b;text-transform:none}
+.case small{display:block;color:#5b564b;font-size:14px;margin-top:6px}
+
+/* por qué */
+.why .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px)}
+@media(max-width:860px){.why .grid{grid-template-columns:1fr}}
+.big36{font:200 clamp(8rem,22vw,17rem)/.8 var(--serif);color:var(--sun);letter-spacing:-.05em}
+.big36 small{display:block;font:400 1.4rem/1.2 var(--serif);letter-spacing:0;color:var(--paper);margin-top:24px;max-width:10em}
+.whyl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-self:end}
+@media(max-width:600px){.whyl{grid-template-columns:1fr}}
+.whyl div{border-top:1px solid var(--line-l);padding:22px 0 30px}
+.whyl h3{font-size:1.25rem;color:var(--paper);margin-bottom:6px}
+.whyl p{color:rgba(245,237,220,.72);font-size:16px}
+
+/* faq */
+.faq .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,120px)}
+@media(max-width:860px){.faq .grid{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:first-of-type{border-top:1.5px solid var(--ink)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font:350 1.4rem/1.25 var(--serif);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;transition:color .2s}
+summary:hover{color:var(--sun-deep)}
+summary::after{content:"+";font:300 1.8rem/1 var(--sans);color:var(--sun-deep);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+summary::-webkit-details-marker{display:none}
+details p{margin-top:12px;color:#3d382e;max-width:36em}
+
+/* blog */
+.blog{background:var(--paper2)}
+.blog .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.posts{margin-top:56px;border-top:1.5px solid var(--ink);list-style:none}
+.posts a{display:grid;grid-template-columns:120px 1fr 40px;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s var(--ease),color .2s}
+.posts a:hover{padding-left:16px;color:var(--sun-deep)}
+.posts small{font:600 13px var(--sans);color:var(--sun-deep)}
+.posts h3{font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:350}
+.posts svg{width:24px;height:24px;justify-self:end;transition:transform .35s var(--ease)}
+.posts a:hover svg{transform:translateX(6px)}
+@media(max-width:700px){.posts a{grid-template-columns:1fr 28px;gap:8px 16px}.posts small{grid-column:1/-1}}
+
+/* final */
+.final{background:var(--sun);padding:clamp(96px,13vw,180px) 0}
+.final h2{font-size:clamp(2.8rem,8vw,7rem);line-height:1;letter-spacing:-.02em;max-width:12em}
+.final p{font:300 1.5rem/1.35 var(--serif);margin:28px 0 40px;max-width:24em}
+.final .btn{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.final .btn:hover{background:transparent;color:var(--ink)}
+
+footer{background:var(--ink);color:rgba(245,237,220,.7);padding:64px 0;font-size:15px;line-height:1.8}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer a{color:var(--paper);text-underline-offset:3px}
+footer .logo{margin-bottom:14px}
+
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--sun);border:1.5px solid var(--sun);border-radius:2px;padding:14px 20px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s var(--ease),background .2s,color .2s}
+.wa-float:hover{background:var(--sun);color:var(--ink);transform:translateY(-3px)}
+@media(max-width:600px){.wa-float{padding:14px;font-size:0;gap:0;right:14px;bottom:14px}.wa-float svg{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.result.on{animation:none}}
+
+/* intro: scroll-driven logo reveal */
+#intro{position:relative;background:#0a0a0a;color:var(--paper)}
+#intro .stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#intro .sky{position:absolute;left:0;top:0;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(230,162,30,.28),rgba(230,162,30,.08) 45%,rgba(230,162,30,0) 72%)}
+#intro .sunimg{position:absolute;left:50%;top:50%;width:max(88vmin,520px);height:auto;transform:translate(-50%,-50%);filter:blur(9px) saturate(1.1);display:block}
+#intro .flower{position:absolute;right:clamp(16px,7vw,120px);top:50%;height:min(66svh,46vw);aspect-ratio:1408/1394;margin-top:calc(min(66svh,46vw)/-2);display:none;transform-origin:50% 52%;will-change:transform,filter,opacity}
+#intro .flower img,#intro .lk-flower img{width:100%;height:100%;display:block}
+#intro .lockup{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--w)*.15);--w:min(34vw,62svh);padding-bottom:6svh;pointer-events:none}
+#intro .lk-wm{width:var(--w);aspect-ratio:1491/699}
+#intro .lk-wm img{width:100%;height:auto;display:block}
+#intro .lk-flower{width:calc(var(--w)*.7);aspect-ratio:1408/1394}
+#intro .ch{position:absolute;left:0;right:0;bottom:24svh;text-align:center;padding:0 24px;font:300 clamp(1.4rem,2.6vw,2rem)/1.2 var(--serif)}
+#intro .ch em{font-style:italic;color:var(--sun)}
+#intro .ch:not(.first){display:none}
+#intro .ai{display:block}
+#intro .i-go{position:absolute;left:50%;bottom:9svh;transform:translateX(-50%);background:var(--sun);border-color:var(--sun);color:var(--ink);white-space:nowrap}
+#intro .i-go:hover{background:transparent;color:var(--sun)}
+#intro .cue,#intro .rail{display:none}
+/* animated mode (JS + motion allowed) */
+.anim #intro .flower,.anim #intro .ch:not(.first){display:block}
+.anim #intro .lk-flower{visibility:hidden}
+.anim #intro .ch{left:clamp(24px,4.5vw,64px);right:auto;bottom:auto;top:50%;transform:translateY(-50%);text-align:left;padding:0;width:min(560px,40vw);font-size:clamp(1.9rem,3.5vw,3.1rem);line-height:1.08;letter-spacing:-.02em;opacity:0}
+.anim #intro .ch.first{font-size:clamp(2.6rem,6vw,5.4rem)}
+.anim #intro .cue{display:block;position:absolute;left:clamp(24px,4.5vw,64px);bottom:34px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(245,237,220,.6)}
+.anim #intro .cue::after{content:"";display:block;width:1px;height:38px;margin-top:10px;background:linear-gradient(var(--sun),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.anim #intro .rail{display:flex;flex-direction:column;gap:14px;position:absolute;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%)}
+.anim #intro .rail i{display:block;width:1.5px;height:26px;background:rgba(245,237,220,.28);transition:background .4s,height .4s var(--ease)}
+.anim #intro .rail i.on{background:var(--sun);height:40px}
+.anim #intro .i-go{opacity:0}
+@media(max-width:800px){
+  #intro .flower{right:50%;margin-right:calc(min(46svh,86vw)/-2);top:36%;height:min(46svh,86vw);margin-top:calc(min(46svh,86vw)/-2)}
+  .anim #intro .ch{top:auto;bottom:11svh;transform:none;width:auto;right:24px;font-size:clamp(1.9rem,8vw,2.8rem)}
+  .anim #intro .ch.first{font-size:clamp(2.3rem,10.5vw,3.4rem)}
+  #intro .lockup{--w:min(50vw,40svh)}
+  .anim #intro .rail{display:none}
+}
+/* header over the dark intro */
+.logo{display:flex;align-items:center;gap:7px;text-decoration:none}
+.logo img{display:block;height:26px;width:auto}
+.logo img[src*="flower"]{height:36px}
+.logo .ld{display:none}
+header.on-dark .logo .ll{display:none}
+header.on-dark .logo .ld{display:block}
+header.on-dark nav a:not(.btn){color:var(--paper)}
+header.on-dark .btn{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+header.on-dark .btn:hover{background:transparent;color:var(--sun)}
+footer .logo .ll{display:none}footer .logo .ld{display:block}
+
+/* ===== scroll fx ===== */
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em 0;margin:0 -.08em -.14em 0}
+.wi{display:inline-block;will-change:transform}
+.steps,.fin,.posts,.rows{border-top:0!important;border-bottom:1px solid var(--line)}
+.step,.fin>div,.posts li,.faq details,.whyl>div,.ba{border:0!important;background:linear-gradient(var(--rc,var(--line)),var(--rc,var(--line))) 0 0/var(--w,100%) var(--rt,1px) no-repeat}
+.steps>:first-child,.fin>:first-child,.posts>:first-child,.rows>:first-child,.ba{--rt:1.5px;--rc:var(--ink)}
+.whyl{border:0}.whyl>div{--rc:var(--line-l)}
+.whyl{border-bottom:0}
+.posts a{border-bottom:0!important}
+.fx .step{opacity:.32;transition:opacity .6s var(--ease)}
+.fx .step.act{opacity:1}
+@media(prefers-reduced-motion:reduce){.fx .step{opacity:1}}
+</style>
+</head>
+<body>
+
+<section id="intro" aria-label="Bienvenida a Noba">
+  <div class="stage">
+    <div class="sky" id="sky" aria-hidden="true"><img class="sunimg" src="assets/sun.webp" alt="" width="1800" height="1800"></div>
+    <div class="flower" id="flower" aria-hidden="true"><img src="assets/noba-flower.png" alt="" width="1408" height="1394" fetchpriority="high"></div>
+    <div class="lockup" id="lockup">
+      <div class="lk-wm" id="lkwm" role="img" aria-label="Noba"><img src="assets/noba-wordmark.png" alt="" width="1491" height="699"></div>
+      <div class="lk-flower" id="lkflower" aria-hidden="true"><img src="assets/noba-flower.png" alt="" width="1408" height="1394"></div>
+    </div>
+    <p class="ch first" data-ch><span class="ai">Tu techo ya recibe <em>el sol.</em></span></p>
+    <p class="ch" data-ch>Con el monto de tu recibo de CFE calculamos <em>el sistema</em> que necesitas.</p>
+    <p class="ch" data-ch>Una estimación de ahorro, inversión y <em>mensualidad</em> en un minuto.</p>
+    <p class="ch" data-ch><em>36 años</em> de respaldo, de la cotización a la puesta en marcha.</p>
+    <a class="btn i-go" id="introGo" href="#cotizador">Cotizar con mi recibo</a>
+    <div class="cue" id="cue" aria-hidden="true">Desplaza</div>
+    <div class="rail" id="rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Noba, inicio"><img class="ll" src="assets/noba-wordmark-ink.png" alt="Noba"><img class="ll" src="assets/noba-flower-sm-ink.png" alt=""><img class="ld" src="assets/noba-wordmark.png" alt="Noba"><img class="ld" src="assets/noba-flower-sm.png" alt=""></a>
+    <nav>
+      <a class="hide-m" href="#como">Cómo funciona</a>
+      <a class="hide-m" href="#financiamiento">Financiamiento</a>
+      <a class="hide-m" href="#casos">Casos</a>
+      <a class="hide-m" href="#faq">Preguntas</a>
+      <a href="#cotizador" class="btn">Cotizar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero" id="cotizador">
+  <div class="wrap grid">
+    <div>
+      <h1>Tu recibo de luz, <em>mucho más ligero.</em></h1>
+      <p class="sub">Dinos cuánto pagas a CFE y te mostramos el tamaño del sistema, el rango de inversión y una mensualidad estimada. Sin compromiso.</p>
+      <div class="cta"><a class="btn" href="#recibo">Calcular mi ahorro</a><a class="btn line" href="https://wa.me/525611112738?text=Hola%2C%20quiero%20cotizar%20paneles%20solares" target="_blank" rel="noopener">Hablar por WhatsApp</a></div>
+      <ul class="facts"><li><b>36 años</b> de trayectoria, Microsistemas</li><li><b>Paneles</b> Tier 1</li><li><b>Póliza</b> de mantenimiento</li></ul>
+    </div>
+
+    <form class="calc" id="calcForm" novalidate>
+      <h3>Cotizador solar</h3>
+      <small>Resultado estimado al instante</small>
+      <div class="seg">
+        <label><input type="radio" name="tipo" value="casa" checked><span>Casa</span></label>
+        <label><input type="radio" name="tipo" value="empresa"><span>Empresa</span></label>
+      </div>
+      <div class="field">
+        <label for="recibo">Tu recibo de CFE (bimestral, MXN)</label>
+        <input id="recibo" type="number" inputmode="numeric" min="500" placeholder="4,500" required>
+      </div>
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+      </div>
+      <div class="field">
+        <label for="wa">WhatsApp</label>
+        <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="55 1234 5678" required>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Calcular mi ahorro</button>
+
+      <div class="result" id="result" aria-live="polite">
+        <dl class="res">
+          <div><dt>Paneles aprox.</dt><dd id="rPanels">–</dd></div>
+          <div><dt>Sistema</dt><dd><span id="rKwp">–</span> kWp</dd></div>
+          <div><dt>Ahorro anual estimado</dt><dd id="rSave">–</dd></div>
+          <div><dt>Recuperación estimada</dt><dd id="rPayback">–</dd></div>
+          <div class="big"><dt>Inversión estimada</dt><dd id="rRange">–</dd></div>
+          <div class="big"><dt>Mensualidad a <span id="rTerm"></span> meses</dt><dd id="rMonthly">–</dd></div>
+        </dl>
+        <p class="disc">Estimación orientativa con supuestos promedio; la cotización final depende de una visita técnica. <span class="ph">Cifras de ejemplo: reemplazar con datos reales de Noba</span></p>
+        <a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener">Recibir mi cotización por WhatsApp</a>
+        <p class="ok-msg" id="okMsg">¡Listo! Un asesor de Noba te contactará.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<section class="como" id="como">
+  <div class="wrap grid">
+    <div class="head">
+      <h2>De tu recibo a tu sistema, <em>en cuatro pasos</em></h2>
+      <p class="lead">Un proceso claro y con seguimiento, para que sepas qué sigue en cada etapa.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><div><h3>Cotizas</h3><p>Con tu recibo obtienes un rango de inversión y ahorro estimado.</p></div></li>
+      <li class="step"><span class="n">2</span><div><h3>Visita técnica</h3><p>Medimos tu techo y consumo para afinar el diseño y el precio.</p></div></li>
+      <li class="step"><span class="n">3</span><div><h3>Instalación</h3><p>Personal certificado para trabajos en altura instala y pone en marcha.</p></div></li>
+      <li class="step"><span class="n">4</span><div><h3>Monitoreo</h3><p>Sigues tu generación en línea y cuentas con póliza de mantenimiento.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pband" aria-label="Imagen">
+  <div data-parallax-image><img loading="eager" src="assets/techo-banda.svg" alt="Ilustración de techos con paneles solares (reemplazar por foto real)" width="2100" height="900"></div>
+  <div class="over"><div class="wrap"><h2>Cada techo puede ser <em>tu propia fuente de energía.</em></h2></div></div>
+</section>
+
+<section class="dark" id="soluciones">
+  <div class="wrap">
+    <h2>Para tu casa <em>o para tu negocio</em></h2>
+    <div class="split">
+      <div>
+        <h3>Residencial</h3>
+        <ul>
+          <li>Ideal si pagas desde $2,500 MXN bimestrales o estás en tarifa DAC</li>
+          <li>Desde ~7 m² de techo disponible</li>
+          <li>Posible descuento de predial en CDMX</li>
+        </ul>
+        <a class="btn" href="#cotizador">Cotizar mi casa</a>
+      </div>
+      <div>
+        <h3>Industrial y comercial</h3>
+        <ul>
+          <li>Ideal si pagas desde $3,000 MXN bimestrales</li>
+          <li>Desde ~12 m² de techo disponible</li>
+          <li>Deducción de hasta 30% de la inversión en ISR el primer año*</li>
+        </ul>
+        <a class="btn" href="#cotizador">Cotizar mi empresa</a>
+      </div>
+    </div>
+    <p class="disc">*Condiciones según la página actual de Noba; validar con un contador. Sujeto a la normativa vigente.</p>
+  </div>
+</section>
+
+<section id="financiamiento">
+  <div class="wrap">
+    <div class="fin-h">
+      <h2>Que tu mensualidad <em>se parezca a tu recibo</em></h2>
+      <p>Opciones con aliados financieros para que el ahorro empiece desde el primer mes. <span class="ph">Plazos y tasas: por definir con Noba</span></p>
+    </div>
+    <div class="fin">
+      <div><h3>Contado</h3><p>Mayor ahorro total y recuperación más rápida de la inversión.</p></div>
+      <div><h3>Crédito con aliados</h3><p>Mensualidades fijas con CI Banco o Serfimex Solar. Plazos por confirmar.</p></div>
+      <div><h3>Empresas: sin inversión inicial</h3><p>Esquema por definir (por ejemplo, pago por energía generada).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="casos" id="casos">
+  <div class="wrap">
+    <h2>Instalaciones que <em>ya están ahorrando</em></h2>
+    <p class="lead">Mostramos el recibo antes y después de cada cliente. <span class="ph">Marcadores: sustituir por casos reales con permiso del cliente</span></p>
+    <div class="cases">
+      <article class="case"><div data-parallax-image><img loading="eager" src="assets/techo-casa.svg" alt="Ilustración de una casa con paneles solares (reemplazar por foto real)" width="1200" height="900"></div><h3>Casa · Colonia, CDMX</h3>
+        <div class="ba"><s>$0,000</s><b>$000</b><span>por bimestre</span></div><small>Sistema de X kWp · X paneles</small></article>
+      <article class="case"><div data-parallax-image><img loading="eager" src="assets/techo-comercio.svg" alt="Ilustración de un comercio con paneles solares (reemplazar por foto real)" width="1200" height="900"></div><h3>Comercio · Benito Juárez</h3>
+        <div class="ba"><s>$0,000</s><b>$000</b><span>por bimestre</span></div><small>Sistema de X kWp · X paneles</small></article>
+      <article class="case"><div data-parallax-image><img loading="eager" src="assets/techo-industria.svg" alt="Ilustración de una nave industrial con paneles solares (reemplazar por foto real)" width="1200" height="900"></div><h3>Industria · Estado de México</h3>
+        <div class="ba"><s>$0,000</s><b>$000</b><span>por bimestre</span></div><small>Sistema de X kWp · X paneles</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark why">
+  <div class="wrap grid">
+    <div class="big36"><span id="n36">36</span><small>años de respaldo de Microsistemas</small></div>
+    <div class="whyl">
+      <div><h3>Materiales de primer nivel</h3><p>Paneles Tier 1 y marcas reconocidas de inversores y estructuras.</p></div>
+      <div><h3>Personal capacitado</h3><p>Instaladores certificados para trabajos en altura.</p></div>
+      <div><h3>Seguimiento</h3><p>Monitoreo en línea de tu generación y póliza de operación y mantenimiento.</p></div>
+      <div><h3>Garantías</h3><p>Garantía de materiales; garantía de generación con la póliza de mantenimiento.</p></div>
+      <div><h3>Financiamiento</h3><p>Opciones con aliados para pagar mensualmente.</p></div>
+      <div><h3>Trato directo</h3><p>Un asesor te acompaña de la cotización a la puesta en marcha.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap grid">
+    <h2>Lo que más <em>nos preguntan</em></h2>
+    <div class="rows">
+      <details><summary>¿Cuánto duran los paneles?</summary><p>Entre 25 y 30 años de vida útil, con póliza de mantenimiento opcional.</p></details>
+      <details><summary>¿En cuánto tiempo recupero la inversión?</summary><p>Aproximadamente 3 años en la información actual de Noba; depende de tu consumo y tarifa. El cotizador te da una estimación personalizada.</p></details>
+      <details><summary>¿Y los días nublados?</summary><p>La generación baja entre 10% y 25% frente a un día soleado.</p></details>
+      <details><summary>¿Necesito pagar mucho de luz para que convenga?</summary><p>Como referencia, desde $2,500 MXN bimestrales en casa o tarifa DAC, y desde $3,000 MXN en empresa.</p></details>
+      <details><summary>¿Cómo cuido mi información?</summary><p>Solo usamos tus datos para enviarte la cotización. Consulta el aviso de privacidad.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="blog">
+  <div class="wrap">
+    <div class="top"><h2>Guías para <em>decidir mejor</em></h2><span class="ph">Ideas de artículos para SEO (Webflow CMS)</span></div>
+    <ul class="posts">
+      <li><a href="#"><small>Guía</small><h3>¿Cuántos paneles solares necesito para mi casa en CDMX?</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#"><small>Ahorro</small><h3>Tarifa DAC: qué es y cómo salir de ella con energía solar</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#"><small>Empresas</small><h3>Deducción de ISR por paneles solares: lo que debes saber</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Empieza con tu <em>recibo de luz.</em></h2>
+    <p>En un minuto sabrás qué sistema te conviene y cuánto podrías ahorrar.</p>
+    <a class="btn" href="#cotizador">Cotizar ahora</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo"><img class="ld" src="assets/noba-wordmark.png" alt="Noba"><img class="ld" src="assets/noba-flower-sm.png" alt=""></span>by Microsistemas<br>Av. Emperadores 235, Benito Juárez, 03320 CDMX<br>56 11 11 27 38</div>
+    <div><a href="#">Aviso de privacidad</a> · <a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">LinkedIn</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/525611112738?text=Hola%2C%20quiero%20cotizar%20paneles%20solares" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5Z"/></svg>WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+/* ===== SUPUESTOS: TODOS SON PLACEHOLDERS, REEMPLAZAR CON DATOS REALES DE NOBA ===== */
+const CONFIG = {
+  whatsappNumber: "525611112738",
+  tarifaMXNporKWh: { casa: 3.2, empresa: 3.0 }, // costo promedio por kWh (supuesto)
+  panelWatts: 550,                              // potencia por panel (supuesto)
+  horasSolPico: 5,                              // horas sol pico/día (supuesto)
+  eficiencia: 0.8,                              // pérdidas del sistema (supuesto)
+  coberturaConsumo: 0.9,                        // % del consumo que cubre el sistema
+  precioPorKWp: { min: 17000, max: 24000 },     // MXN por kWp instalado (supuesto)
+  financiamiento: { meses: 48, tasaAnual: 0.18 } // (supuesto)
+};
+
+const $ = id => document.getElementById(id);
+const mxn = n => "$" + Math.round(n).toLocaleString("es-MX");
+
+function estimate(recibo, tipo){
+  const c = CONFIG;
+  const kwhBim = recibo / c.tarifaMXNporKWh[tipo];
+  const kwhMes = kwhBim / 2;
+  const kwhPorPanelMes = (c.panelWatts/1000) * c.horasSolPico * 30 * c.eficiencia;
+  const panels = Math.max(2, Math.ceil((kwhMes * c.coberturaConsumo) / kwhPorPanelMes));
+  const kwp = panels * c.panelWatts / 1000;
+  const ahorroAnual = recibo * 6 * c.coberturaConsumo;
+  const inv = { min: kwp * c.precioPorKWp.min, max: kwp * c.precioPorKWp.max };
+  const payback = ((inv.min + inv.max) / 2) / ahorroAnual;
+  const r = c.financiamiento.tasaAnual / 12, n = c.financiamiento.meses;
+  const pmt = P => P * r / (1 - Math.pow(1 + r, -n));
+  return { panels, kwp, ahorroAnual, inv, payback, mensualidad: { min: pmt(inv.min), max: pmt(inv.max) } };
+}
+
+$("calcForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const recibo = parseFloat($("recibo").value);
+  const nombre = $("nombre").value.trim();
+  const wa = $("wa").value.replace(/\D/g, "");
+  const tipo = document.querySelector('input[name="tipo"]:checked').value;
+  if (!(recibo >= 500) || !nombre || wa.length < 10){
+    $("err").textContent="Revisa tu recibo (mínimo $500), tu nombre y un WhatsApp de 10 dígitos."; ["recibo","nombre","wa"].forEach(i=>$(i).classList.toggle("bad",i==="recibo"?!(recibo>=500):i==="nombre"?!nombre:wa.length<10)); return;
+  }
+  $("err").textContent=""; ["recibo","nombre","wa"].forEach(i=>$(i).classList.remove("bad"));
+  const r = estimate(recibo, tipo);
+  $("rPanels").textContent = r.panels;
+  $("rKwp").textContent = r.kwp.toFixed(1);
+  $("rSave").textContent = mxn(r.ahorroAnual);
+  $("rPayback").textContent = r.payback.toFixed(1) + " años";
+  $("rRange").textContent = mxn(r.inv.min) + " – " + mxn(r.inv.max);
+  $("rMonthly").textContent = mxn(r.mensualidad.min) + " – " + mxn(r.mensualidad.max);
+  $("rTerm").textContent = CONFIG.financiamiento.meses;
+  $("result").classList.add("on");
+
+  const msg = `Hola, soy ${nombre}. Cotizador Noba (${tipo}): recibo bimestral ${mxn(recibo)}, sistema ~${r.panels} paneles (${r.kwp.toFixed(1)} kWp), inversión ${mxn(r.inv.min)}–${mxn(r.inv.max)}. Mi WhatsApp: ${wa}`;
+  $("waLink").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+
+  // TODO (Webflow): enviar el lead a HubSpot (Forms API o formulario embebido) con
+  // { nombre, whatsapp: wa, tipo, recibo, panels, kwp, inversión min/max }
+  console.log("LEAD", { nombre, wa, tipo, recibo, ...r });
+  $("okMsg").style.display = "block";
+});
+
+/* ===== PARALLAX DE IMÁGENES ===== */
+function parallaxImages(scope = document) {
+  gsap.registerPlugin(ScrollTrigger);
+  const travel = 19, selector = "[data-parallax-image]";
+  const frames = [...scope.querySelectorAll(selector)];
+  if (scope.matches?.(selector)) frames.unshift(scope);
+  const instances = (parallaxImages.instances ??= new WeakMap()), cleanups = [];
+  frames.forEach(frame => {
+    instances.get(frame)?.();
+    const image = frame.querySelector(":scope > img, :scope > picture"); if (!image) return;
+    const context = gsap.context(() => {
+      gsap.fromTo(image, { yPercent: 0, scale: 1 + travel / 100, transformOrigin: "center bottom" },
+        { yPercent: travel, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } });
+    }, frame);
+    const cleanup = () => { if (instances.get(frame) !== cleanup) return; context.revert(); instances.delete(frame); };
+    instances.set(frame, cleanup); cleanups.push(cleanup);
+  });
+  return () => cleanups.forEach(c => c());
+}
+
+
+/* ===== SCROLL FX: scroll suave + revelados coreografiados ===== */
+function scrollFx(){
+  if (scrollFx.done) return; scrollFx.done = true;
+  if (!(window.gsap && window.ScrollTrigger) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("fx");
+
+  // scroll suave (Lenis) integrado con ScrollTrigger
+  if (window.Lenis){
+    const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const id = a.getAttribute("href"); const t = id.length > 1 && document.querySelector(id); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: id === "#cotizador" ? 0 : -72, duration: 1.7 });
+      if (t.matches("input")) setTimeout(() => t.focus({ preventScroll: true }), 900);
+    });
+  }
+
+  // 1. titulares: cada palabra sube desde una máscara
+  const split = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3){
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"), i = document.createElement("span");
+        w.className = "w"; i.className = "wi"; i.textContent = p; w.appendChild(i); f.appendChild(w);
+      });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1) split(n);
+  });
+  document.querySelectorAll("main h2").forEach(h => {
+    split(h);
+    const words = h.querySelectorAll(".wi");
+    gsap.set(words, { yPercent: 118, rotate: 4 });
+    ScrollTrigger.create({ trigger: h, start: "top 86%", once: true,
+      onEnter: () => gsap.to(words, { yPercent: 0, rotate: 0, duration: 1.3, ease: "expo.out", stagger: .06 }) });
+  });
+
+  // 2. filetes que se dibujan de izquierda a derecha
+  const rules = ".step,.fin>div,.posts li,.faq details,.whyl>div,.ba";
+  gsap.set(rules, { "--w": "0%" });
+  ScrollTrigger.batch(rules, { start: "top 92%", once: true,
+    onEnter: b => gsap.to(b, { "--w": "100%", duration: 1.4, ease: "expo.out", stagger: .12 }) });
+
+  // 3. pasos: enfoque en la fila que se está leyendo
+  document.querySelectorAll(".step").forEach(st => ScrollTrigger.create({
+    trigger: st, start: "top 68%", end: "bottom 42%", toggleClass: { targets: st, className: "act" } }));
+
+  // 4. imágenes: la ventana se abre
+  const band = document.querySelector(".pband [data-parallax-image]");
+  gsap.fromTo(band, { clipPath: "inset(0% 12% 0% 12%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none",
+    scrollTrigger: { trigger: band, start: "top bottom", end: "top 15%", scrub: .6 } });
+  gsap.utils.toArray(".case [data-parallax-image]").forEach((fr, i) =>
+    gsap.fromTo(fr, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.out", delay: i * .08,
+      scrollTrigger: { trigger: fr, start: "top 90%", once: true } }));
+
+  // 5. el 36 cuenta hasta su cifra
+  const n = document.getElementById("n36"), o = { v: 0 };
+  n.textContent = "0";
+  ScrollTrigger.create({ trigger: n, start: "top 80%", once: true,
+    onEnter: () => gsap.to(o, { v: 36, duration: 2.2, ease: "power3.out", onUpdate: () => n.textContent = Math.round(o.v) }) });
+
+  // 6. el hero se aleja suavemente al salir
+  gsap.to(".hero .grid > div:first-child", { yPercent: -8, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom 20%", scrub: true } });
+
+  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => setTimeout(() => ScrollTrigger.refresh(), 350)));
+  ScrollTrigger.refresh();
+}
+
+/* ===== INTRO: el logo aparece al desplazar ===== */
+(function(){
+  const root = document.documentElement, header = document.querySelector("header"), intro = $("intro");
+  const hasGsap = !!(window.gsap && window.ScrollTrigger), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setHeader = dark => { header.classList.toggle("on-dark", dark); header.classList.toggle("scrolled", !dark && scrollY > 8); };
+  if (!hasGsap){
+    const f = () => setHeader(intro.getBoundingClientRect().bottom > 76);
+    addEventListener("scroll", f, {passive:true}); f();
+    return;
+  }
+  root.classList.add("anim");
+  gsap.registerPlugin(ScrollTrigger);
+  parallaxImages();
+  scrollFx();
+
+  const flower = $("flower"), sky = $("sky"), wm = $("lkwm"), go = $("introGo"), cue = $("cue"), lkf = $("lkflower");
+  const chs = gsap.utils.toArray("#intro [data-ch]"), ticks = [...document.querySelectorAll("#rail i")];
+
+  // estado inicial
+  setHeader(true);
+  const ai = intro.querySelector(".ai");
+  gsap.set(chs, { opacity: 0, y: 34, filter: "blur(10px)" });
+  gsap.set(chs[0], { opacity: 1, y: 0, filter: "none" });
+  gsap.set(ai, { opacity: 0, y: 34, filter: "blur(10px)" });
+  gsap.set(wm.firstElementChild, { clipPath: "inset(0 100% 0 0)", xPercent: -12 });
+  gsap.set(flower, { filter: "brightness(.6)" });
+  gsap.set(sky, { x: "-8vw", y: "112vh", opacity: 0 });
+
+  // aparición al cargar (no depende del scroll)
+  const arrive = gsap.timeline({ defaults: { ease: "power3.out" } })
+    .from(flower.firstElementChild, { opacity: 0, scale: .92, duration: 2.2 }, 0)
+    .to(sky, { opacity: 1, duration: 2.4 }, 0)
+    .to(ai, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.3 }, .45)
+    .set(ai, { clearProps: "filter" });
+  if (reduce) arrive.progress(1);
+
+  // coreografía ligada al scroll
+  const SHOWN = { opacity: 1, y: 0, filter: "blur(0px)" }, HIDDEN_IN = { opacity: 0, y: 34, filter: "blur(10px)" };
+  const IN = { ...SHOWN, duration: .06, ease: "power2.out", immediateRender: false };
+  const OUT = { opacity: 0, y: -30, filter: "blur(8px)", duration: .05, ease: "power2.in", immediateRender: false };
+  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
+    trigger: intro.querySelector(".stage"), start: "top top", end: () => "+=" + Math.round(innerHeight * 5.2), pin: true, pinSpacing: true, anticipatePin: 1, scrub: .7, invalidateOnRefresh: true,
+    onUpdate: self => {
+      const p = self.progress;
+      setHeader(p < 1 && intro.getBoundingClientRect().bottom > 76);
+      const i = p < .19 ? 0 : p < .40 ? 1 : p < .61 ? 2 : p < .80 ? 3 : 4;
+      ticks.forEach((t, k) => t.classList.toggle("on", k === i));
+    } } });
+  tl.set(chs.slice(1), HIDDEN_IN, 0).to({}, { duration: 1 }, 0);                                      // fija la duración total
+  tl.to(cue, { opacity: 0, duration: .03 }, 0)
+    .to(flower, { filter: "brightness(1.05)", duration: .55 }, 0)       // la flor se ilumina con el sol
+    .to(sky, { x: "34vw", y: "34vh", duration: .6 }, 0)                 // el sol sube
+    .to(sky, { x: "50vw", y: "50vh", opacity: .3, duration: .35 }, .6)  // y se asienta detrás del logo
+    .fromTo(chs[0], SHOWN, OUT, .14)
+    .fromTo(chs[1], HIDDEN_IN, IN, .19).fromTo(chs[1], SHOWN, OUT, .35)
+    .fromTo(chs[2], HIDDEN_IN, IN, .40).fromTo(chs[2], SHOWN, OUT, .56)
+    .fromTo(chs[3], HIDDEN_IN, IN, .61).fromTo(chs[3], SHOWN, OUT, .77)
+    // la flor se acomoda como parte del logotipo
+    .to(flower, {
+      x: () => { const s = intro.querySelector(".stage").getBoundingClientRect(), r = lkf.getBoundingClientRect();
+        return (r.left + r.width / 2 - s.left) - (flower.offsetLeft + flower.offsetWidth / 2); },
+      y: () => { const s = intro.querySelector(".stage").getBoundingClientRect(), r = lkf.getBoundingClientRect();
+        return (r.top + r.height / 2 - s.top) - (flower.offsetTop + flower.offsetHeight / 2); },
+      scale: () => lkf.getBoundingClientRect().width / flower.offsetWidth,
+      duration: .13, ease: "power3.inOut" }, .80)
+    .to(wm.firstElementChild, { clipPath: "inset(0 0% 0 0)", xPercent: 0, duration: .11, ease: "power3.out" }, .85)
+    .to(go, { opacity: 1, duration: .05, ease: "power2.out" }, .94);
+  gsap.set(go, { y: 0 });
+  addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

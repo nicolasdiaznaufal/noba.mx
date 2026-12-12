@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+.DS_Store
+*.log
+# local tooling and large brand sources, not part of the site
+.agent/
+.agents/
+.claude/
+.gemini/
+.impeccable/
+.superpowers/
+brand-source/
