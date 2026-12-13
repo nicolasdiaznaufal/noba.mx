@@ -29,6 +29,8 @@ Browser ──► Cloudflare Pages (public/)           static page, strict CSP, 
 |---|---|
 | `public/` | The site: `index.html`, `assets/`, self-hosted fonts and libraries, `privacidad/`, `_headers` |
 | `functions/api/lead.js` | Lead endpoint: validation, Turnstile, parameterized insert |
+| `functions/admin/` | Owner-only lead list and CSV export, behind Cloudflare Access (verified server-side) |
+| `workers/notify/` | Cron Worker that emails a count of new leads (no personal data) |
 | `migrations/` | D1 schema |
 | `scripts/launch-gate.mjs` | Fails while any placeholder or pre-launch setting remains |
 | `scripts/retention.sql`, `arco-delete.sql` | 12-month purge, ARCO deletion template |

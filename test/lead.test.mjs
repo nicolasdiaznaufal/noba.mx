@@ -172,3 +172,17 @@ test('D1 error -> 500 server', async () => {
   assert.equal(res.status, 500);
   assert.deepEqual(await res.json(), { ok: false, error: 'server' });
 });
+
+test('turnstile token from another hostname is rejected when TURNSTILE_HOSTNAME is set', async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ success: true, hostname: 'evil.example' }));
+  try {
+    const request = new Request('https://noba.mx/api/lead', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tipo: 'casa', recibo: 2500, nombre: 'Ana', whatsapp: '5512345678', paneles: 8, kwp: 4.4, inv_min: 1, inv_max: 2, consent: true, aviso_version: '2026-12-12', turnstile_token: 't', website: '' }),
+    });
+    const { onRequestPost } = await import('../functions/api/lead.js');
+    const res = await onRequestPost({ request, env: { TURNSTILE_SECRET: 's', TURNSTILE_HOSTNAME: 'noba.mx', DB: {} } });
+    assert.equal(res.status, 403);
+  } finally { globalThis.fetch = real; }
+});

@@ -11,20 +11,34 @@ function json(status, body, extra = {}) {
 }
 const fail = (status, error) => json(status, { ok: false, error });
 
-async function verifyTurnstile(token, secret) {
+async function verifyTurnstile(token, secret, hostname) {
   if (!secret) return false;
   try {
     const res = await fetch(VERIFY_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ secret, response: token }).toString(),
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return false;
     const data = await res.json();
-    return data?.success === true;
+    return data?.success === true && (!hostname || data.hostname === hostname);
   } catch {
     return false;
   }
+}
+
+// Reads at most MAX_BYTES, so an oversized chunked body is never buffered whole.
+async function readCapped(request) {
+  if (!request.body) return '';
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request.body) {
+    size += chunk.byteLength;
+    if (size > MAX_BYTES) return null;
+    chunks.push(chunk);
+  }
+  return new Response(new Blob(chunks)).text();
 }
 
 export async function onRequestPost({ request, env }) {
@@ -40,11 +54,11 @@ export async function onRequestPost({ request, env }) {
 
   let text;
   try {
-    text = await request.text();
+    text = await readCapped(request);
   } catch {
     return fail(400, 'invalid');
   }
-  if (new TextEncoder().encode(text).length > MAX_BYTES) return fail(413, 'too_large');
+  if (text === null) return fail(413, 'too_large');
 
   let body;
   try {
@@ -61,7 +75,7 @@ export async function onRequestPost({ request, env }) {
   if (!v.ok) return fail(400, v.error);
   const d = v.value;
 
-  if (!(await verifyTurnstile(d.turnstile_token, env.TURNSTILE_SECRET))) return fail(403, 'turnstile');
+  if (!(await verifyTurnstile(d.turnstile_token, env.TURNSTILE_SECRET, env.TURNSTILE_HOSTNAME))) return fail(403, 'turnstile');
 
   const now = Math.floor(Date.now() / 1000);
   try {

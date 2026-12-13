@@ -1,0 +1,21 @@
+# Separate Worker (Pages has no cron). Deploy manually after Email Routing is set up:
+#   npx wrangler deploy -c workers/notify/wrangler.toml
+name = "noba-notify"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+FROM = "avisos@noba.mx"
+ADMIN_URL = "https://noba.mx/admin/"
+# TO = your inbox; set as a secret so it is not published: wrangler secret put TO -c workers/notify/wrangler.toml
+
+[[send_email]]
+name = "SEND"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "noba-leads"
+database_id = "REPLACE_WITH_D1_ID_BEFORE_DEPLOY"

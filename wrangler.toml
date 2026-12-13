@@ -11,3 +11,7 @@ database_name = "noba-leads"
 # Replace with the id printed by `wrangler d1 create noba-leads` before deploying.
 database_id = "REPLACE_WITH_D1_ID_BEFORE_DEPLOY"
 migrations_dir = "migrations"
+
+# Set in the Cloudflare dashboard before launch (Pages > Settings > Variables):
+# ACCESS_TEAM_DOMAIN = "https://<team>.cloudflareaccess.com", ACCESS_AUD = "<Access app audience tag>"
+# TURNSTILE_HOSTNAME = "noba.mx"

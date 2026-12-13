@@ -29,7 +29,7 @@ function* walk(dir) {
 
 export function scan(root) {
   const out = [];
-  const files = [...walk(join(root, "public")), ...(existsSync(join(root, "wrangler.toml")) ? [join(root, "wrangler.toml")] : [])];
+  const files = [...walk(join(root, "public")), ...["wrangler.toml", "workers/notify/wrangler.toml"].map((f) => join(root, f)).filter(existsSync)];
   for (const f of files) {
     const text = readFileSync(f, "utf8");
     text.split("\n").forEach((line, i) => {
