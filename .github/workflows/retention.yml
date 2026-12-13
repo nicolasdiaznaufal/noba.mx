@@ -13,7 +13,7 @@ jobs:
     environment: retention   # holds CF_RETENTION_TOKEN (D1 edit only) and CF_ACCOUNT_ID
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npx --yes wrangler@4 d1 execute noba-leads --remote --file scripts/retention.sql
         env:
