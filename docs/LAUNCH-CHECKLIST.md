@@ -20,8 +20,9 @@
 - [ ] Two scoped API tokens: `CF_DEPLOY_TOKEN` (Pages edit + D1 edit) as secret of GitHub environment `production`; `CF_RETENTION_TOKEN` (D1 edit only) as secret of environment `retention`; `CF_ACCOUNT_ID` in both
 
 ## GitHub
-- [ ] Branch protection on `main` (PR + CI required), 2FA, secret scanning, Dependabot on
-- [ ] Environment `production`: deployment branches = `main` only, required reviewer
+- [x] Branch protection on `main` (PR + passing CI, no force-push, admins included), secret scanning + push protection, Dependabot alerts: done 2026-12-12
+- [ ] 2FA on your GitHub and Cloudflare accounts (only you can enable it)
+- [x] Environments `production` and `retention` limited to `main`, you as required reviewer (secrets still to add)
 - [ ] Retention is a legal duty (12 months): set `DEPLOYED=true` the same day you deploy; GitHub pauses schedules after 60 days without repo activity, so also run the workflow manually each quarter and check the oldest `created_at` (`SELECT MIN(created_at) FROM leads`)
 - [ ] Variable `DEPLOYED=true` after launch to enable the retention job
 
